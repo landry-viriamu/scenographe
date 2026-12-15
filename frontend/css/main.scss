@@ -1,0 +1,22 @@
+@use "../node_modules/@picocss/pico/scss/pico" with (
+    $enable-semantic-container: true,
+    $enable-classes: true,
+    $modules: (
+        "content/code": false,
+        "forms/input-color": false,
+        "forms/input-date": true,
+        "forms/input-file": false,
+        "forms/input-range": true,
+        "forms/input-search": false,
+        "components/accordion": true,
+        "components/card": true,
+        "components/dropdown": true,
+        "components/loading": false,
+        "components/modal": true,
+        "components/nav": true,
+        "components/progress": false,
+        "components/tooltip": true,
+        "utilities/accessibility": true,
+        "utilities/reduce-motion": false
+      )
+);

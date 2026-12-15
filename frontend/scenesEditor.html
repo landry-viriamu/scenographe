@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..400,0..1,-50..200"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..800,0..1,0..1,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="/frontend/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/frontend/favicon.svg" />
+    <link rel="apple-touch-icon" href="/frontend/apple-touch-icon.png" />
+    <link rel="manifest" href="/frontend/webmanifest" />
+    <title>Test</title>
+  </head>
+
+  <body>
+    <header class="container-fluid planHeader">
+      <nav class="container viewNav">
+        <ul>
+          <li>
+            <a
+              class="contrast toggleTheme"
+              aria-label="Changer le thème"
+              data-tooltip="Changer le thème"
+              data-placement="right"
+              data-theme-toggle
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 32 32"
+                fill="currentColor"
+                class="icon-theme-toggle"
+              >
+                <clipPath id="theme-toggle-cutout">
+                  <path d="M0-11h25a1 1 0 0017 13v30H0Z"></path>
+                </clipPath>
+                <g clip-path="url(#theme-toggle-cutout)">
+                  <circle cx="16" cy="16" r="8.4"></circle>
+                  <path
+                    d="M18.3 3.2c0 1.3-1 2.3-2.3 2.3s-2.3-1-2.3-2.3S14.7.9 16 .9s2.3 1 2.3 2.3zm-4.6 25.6c0-1.3 1-2.3 2.3-2.3s2.3 1 2.3 2.3-1 2.3-2.3 2.3-2.3-1-2.3-2.3zm15.1-10.5c-1.3 0-2.3-1-2.3-2.3s1-2.3 2.3-2.3 2.3 1 2.3 2.3-1 2.3-2.3 2.3zM3.2 13.7c1.3 0 2.3 1 2.3 2.3s-1 2.3-2.3 2.3S.9 17.3.9 16s1-2.3 2.3-2.3zm5.8-7C9 7.9 7.9 9 6.7 9S4.4 8 4.4 6.7s1-2.3 2.3-2.3S9 5.4 9 6.7zm16.3 21c-1.3 0-2.3-1-2.3-2.3s1-2.3 2.3-2.3 2.3 1 2.3 2.3-1 2.3-2.3 2.3zm2.4-21c0 1.3-1 2.3-2.3 2.3S23 7.9 23 6.7s1-2.3 2.3-2.3 2.4 1 2.4 2.3zM6.7 23C8 23 9 24 9 25.3s-1 2.3-2.3 2.3-2.3-1-2.3-2.3 1-2.3 2.3-2.3z"
+                  ></path>
+                </g></svg
+            ></a>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            <a href="/frontend/index.html"><strong>Scénographe</strong></a>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            <a
+              id="loga"
+              href="/frontend/login.html"
+              class="secondary"
+              aria-label="Connexion"
+              data-tooltip="Connexion"
+              data-placement="left"
+              ><span class="material-symbols-rounded"> account_circle </span></a
+            >
+            <details id="userMenu" class="dropdown">
+              <summary id="username"></summary>
+              <ul dir="rtl">
+                <li><a href="editor-select.html">Éditeur</a></li>
+                <li><a id="disco" href="index.html">Déconnexion</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+      <nav>
+        <ul>
+          <li>
+            <a
+              href="./editor-select.html"
+              data-tooltip="Retour à l'accueil"
+              data-placement="right"
+            >
+              <span class="material-symbols-rounded">table_view</span
+              ><small><abbr title="Retour à l'accueil">Pièces</abbr></small>
+            </a>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            <a
+              href="./ressources.html"
+              data-tooltip="Ressources de la pièce"
+              data-placement="left"
+            >
+              <span class="material-symbols-rounded">inventory_2</span
+              ><small
+                ><abbr title="Gestion des ressources de la pièce"
+                  >Ress.</abbr
+                ></small
+              >
+            </a>
+          </li>
+          <li>
+            <a
+              href="index.html"
+              data-tooltip="Vue visiteur"
+              data-placement="bottom"
+            >
+              <span class="material-symbols-rounded">group_eye</span
+              ><small
+                ><abbr
+                  title="Mode visiteur, permet de voir la version de l'application consultable par les visiteurs"
+                  >Visiteur</abbr
+                ></small
+              >
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <article id="noResourceData">
+      <h1>Aucune ressource de pièce trouvée</h1>
+      <p>
+        Cette pièce ne possède actuellement aucun·e comédien·ne, objet ni tenues
+        qui lui sont associées.
+      </p>
+      <p>
+        Pour travailler sur les plans, vous aurez besoin de ressources. Cliquez
+        sur
+        <span class="material-symbols-rounded">inventory_2</span>
+        dans le menu de navigation pour commencer à ajouter du contenu à votre
+        pièce.
+      </p>
+    </article>
+    <div class="container-fluid mainMenu" id="playForm">
+      <form autocomplete="off">
+        <h2>Informations sur la pièce</h2>
+        <fieldset>
+          <label for="playNameInput">
+            Nom de la pièce*
+            <input
+              required
+              type="text"
+              name="playNameInput"
+              id="playNameInput"
+              aria-label="Nom de la pièce"
+            />
+            <small>*Champ requis</small>
+          </label>
+          <label for="playAuthorInput">
+            Autrice ou auteur (si œuvre collective, séparer les noms par des
+            virgules)
+            <input
+              type="text"
+              name="playAuthorInput"
+              id="playAuthorInput"
+              aria-label="Auteur·s ou autrice·s (séparé·es par des virgules)"
+            />
+            <small>
+              Autorités détectées :
+              <span id="playAuthorsList"></span
+            ></small>
+          </label>
+          <fieldset role="group">
+            <label for="playEditionInput">
+              Édition
+              <input
+                type="text"
+                name="playEditionInput"
+                id="playEditionInput"
+                aria-label="Édition"
+              />
+            </label>
+            <label for="playTranslationInput">
+              Traduction
+              <input
+                type="text"
+                name="playTranslationInput"
+                id="playTranslationInput"
+                aria-label="Traduction"
+              />
+            </label>
+            <label for="playActsNumber">
+              Nombre <span id="playActsNumber_label">d'actes</span>
+              <input
+                type="number"
+                name="playActsNumber"
+                id="playActsNumber"
+                min="1"
+                value="1"
+                aria-label="Nombre d'actes"
+              />
+            </label>
+          </fieldset>
+
+          <label for="textUrlInput">
+            URL du texte de la pièce
+            <input
+              name="textUrlInput"
+              id="textUrlInput"
+              type="text"
+              aria-label="URL de la pièce"
+            />
+          </label>
+          <label for="actDenominationType">
+            <input
+              name="actDenominationType"
+              id="actDenominationType"
+              type="checkbox"
+              role="switch"
+              aria-label="La pièce est divisée en parties plutôt qu'en actes"
+            />
+            La pièce est divisée en parties plutôt qu'en actes
+          </label>
+        </fieldset>
+        <fieldset role="group">
+          <button type="button" class="outline primary" id="playForm_returnBtn">
+            <span class="material-symbols-rounded outline primary"
+              >arrow_back</span
+            >
+          </button>
+          <button type="button" class="outline primary" id="playFormConfirmBtn">
+            <span class="material-symbols-rounded">check</span>
+          </button>
+        </fieldset>
+      </form>
+    </div>
+    <div id="playScreen" class="container-fluid mainMenu">
+      <article>
+        <header>
+          <button
+            id="playForm_openBtn"
+            class="outline primary material-symbols-rounded"
+            title="Modifier les informations de la pièce"
+            aria-label="Modifier les informations de la pièce"
+          >
+            edit_note
+          </button>
+          <hgroup>
+            <h2 class="playNameSlot"></h2>
+            <p id="authorsSlot"></p>
+          </hgroup>
+        </header>
+        <ul id="playDescriptionSlot">
+          <li id="actNumSlot"></li>
+        </ul>
+      </article>
+    </div>
+    <div id="returnToMap" class="container-fluid">
+      <input
+        type="button"
+        class="contrast"
+        title="Retourner au plan en cours d'édition"
+        aria-label="Retourner au plan en cours d'édition"
+        value="Retourner au plan en cours d'édition"
+      />
+    </div>
+    <div id="actsTable" class="container-fluid"></div>
+    <div class="container" id="noMobile">
+      <article>
+        <header><h1>Téléphone incompatible</h1></header>
+        <p>
+          Le mode édition de cartes est actuellement incompatible avec les
+          mobiles et les tablettes.
+        </p>
+      </article>
+    </div>
+    <div class="container-fluid" id="mapPlayName">
+      <hgroup>
+        <h4 class="playNameSlot"></h4>
+        <p id="lastEdited"></p>
+      </hgroup>
+    </div>
+    <div id="planEditMain">
+      <div class="catalog">
+        <div id="cat_main">
+          <h5>Catalogue</h5>
+          <label for="actorCatalog" class="cat_labelMain"
+            ><h6>Comédien·nes</h6>
+            <input
+              type="button"
+              id="cat_actBtn"
+              name="actorCatalog"
+              title="Accéder au catalogue des comédien·nes"
+              value="account_circle"
+              class="material-symbols-rounded outline cat_mainBtn"
+          /></label>
+
+          <label for="objectCatalog" class="cat_labelMain"
+            ><h6>Objets</h6>
+            <input
+              type="button"
+              id="cat_prpBtn"
+              title="Accéder au catalogue des objets de scène"
+              aria-label="Accéder au catalogue des objets de scène"
+              value="scene"
+              class="material-symbols-rounded outline cat_mainBtn"
+            />
+          </label>
+        </div>
+        <div id="cat_act">
+          <div class="grid cat_bigObjectGrid">
+            <button class="outline secondary cat_returnMain">
+              <span class="material-symbols-rounded">arrow_back</span>
+            </button>
+          </div>
+          <div id="cat_actorSlot" class="grid cat_objectGrid"></div>
+        </div>
+        <div id="cat_prp">
+          <div class="grid cat_bigObjectGrid">
+            <button class="outline secondary cat_returnMain">
+              <span class="material-symbols-rounded">arrow_back</span>
+            </button>
+          </div>
+          <div id="cat_propSlot" class="grid cat_objectGrid"></div>
+          <hr />
+          <div id="cat_prefabSlot" class="grid cat_objectGrid">
+            <button
+              class="cat_objectSlot prefab outline"
+              value="0"
+              title="Banc"
+            >
+              <div class="seat couch">
+                <span class="couchIcon">weekend</span>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="1"
+              title="Table"
+            >
+              <div class="table">
+                <div class="tableIcon">table_bar</div>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="2"
+              title="Tabouret 1"
+            >
+              <div class="seat stool" id="stool-0">
+                <span class="stoolIcon">deployed_code</span>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="3"
+              title="Tabouret 2"
+            >
+              <div class="seat stool" id="stool-1">
+                <span class="stoolIcon">deployed_code</span>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="4"
+              title="Tabouret 3"
+            >
+              <div class="seat stool" id="stool-2">
+                <span class="stoolIcon">deployed_code</span>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="5"
+              title="Tabouret 4"
+            >
+              <div class="seat stool" id="stool-3">
+                <span class="stoolIcon">deployed_code</span>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="6"
+              title="Tabouret 5"
+            >
+              <div class="seat stool" id="stool-4">
+                <span class="stoolIcon">deployed_code</span>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="7"
+              title="Tabouret 6"
+            >
+              <div class="seat stool" id="stool-5">
+                <span class="stoolIcon">deployed_code</span>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="8"
+              title="Chaise 1"
+            >
+              <div class="seat chair" id="chair-0">
+                <span class="chairIcon">event_seat</span>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="9"
+              title="Chaise 2"
+            >
+              <div class="seat chair" id="chair-1">
+                <span class="chairIcon">event_seat</span>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="10"
+              title="Chaise 3"
+            >
+              <div class="seat chair" id="chair-2">
+                <span class="chairIcon">event_seat</span>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="11"
+              title="Chaise 4"
+            >
+              <div class="seat chair" id="chair-3">
+                <span class="chairIcon">event_seat</span>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="12"
+              title="Chaise 5"
+            >
+              <div class="seat chair" id="chair-4">
+                <span class="chairIcon">event_seat</span>
+              </div>
+            </button>
+            <button
+              class="cat_objectSlot prefab outline"
+              value="13"
+              title="Chaise 6"
+            >
+              <div class="seat chair" id="chair-5">
+                <span class="chairIcon">event_seat</span>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div id="deleteScreen">
+          <p><span class="material-symbols-rounded">delete</span></p>
+          <p>
+            <small
+              >Vous pouvez supprimer l'objet que vous êtes en train de placer en
+              cliquant dans cette zone ou appuyant sur la touche
+              <kbd>Echap</kbd></small
+            >
+          </p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="coulisse">
+          <div class="estradeCoulisse"></div>
+        </div>
+
+        <div class="loge"></div>
+        <div class="public">
+          <div class="gradinsCour"></div>
+          <div class="bancPublicArriereCour"></div>
+          <div class="bancPublicAvantCour"></div>
+          <div class="bancPublicArriereCentre"></div>
+          <div class="bancPublicAvantCentre"></div>
+          <div class="regie"></div>
+          <div class="gradinsCentre"></div>
+        </div>
+
+        <div class="entree">
+          <div class="porteLoge"></div>
+          <div class="bancRetardataires"></div>
+        </div>
+
+        <div class="courFace">
+          <div class="ligneRepere0"></div>
+        </div>
+
+        <div class="centreFace">
+          <div class="ligneRepere1"></div>
+        </div>
+
+        <div class="jardinFace">
+          <div class="ligneRepere2"></div>
+          <div class="estradeJardinFace"></div>
+        </div>
+
+        <div class="cour">
+          <div class="renfoncementCour"></div>
+        </div>
+
+        <div class="centre"></div>
+        <div class="centreLointain"></div>
+
+        <div class="jardin">
+          <div class="estradeJardinTop"></div>
+          <div class="escaliersJardin"></div>
+          <div class="estradeJardinBottom"></div>
+        </div>
+
+        <div class="courLointain"></div>
+
+        <div class="jardinLointain">
+          <div class="estradeJardinLointain"></div>
+        </div>
+      </div>
+      <div class="properties">
+        <form id="sceneProperties" autocomplete="off">
+          <h6 class="sceneName">Propriétés plan</h6>
+
+          <label for="addUrl">
+            <small>Ajouter un lien vers le texte de la section :</small>
+            <input
+              name="addUrl"
+              type="text"
+              id="addUrl"
+              class="outline contrast"
+              title="Ajouter url du texte de cette scène"
+              autocomplete="off"
+            />
+          </label>
+          <label for="addUrlConfirm">
+            <input
+              disabled
+              name="addUrlConfirm"
+              type="button"
+              id="addUrlConfirm"
+              class="outline contrast"
+              title="Ajouter url du texte de cette scène"
+              autocomplete="off"
+              value="Ajouter lien"
+            />
+            <span id="urlPreview"></span>
+          </label>
+          <label for="urlDel">
+            <input
+              disabled
+              name="urlDel"
+              type="button"
+              id="urlDel"
+              class="outline contrast"
+              title="Supprimer url du texte de cette scène"
+              autocomplete="off"
+              value="Supprimer lien"
+            />
+            <span id="urlPreview"></span>
+          </label>
+          <hr />
+          <label for="trans_switch">
+            <abbr
+              title="Ce plan concerne-t-il la transition entre deux scènes ?"
+              >Transition</abbr
+            > : 
+            <input
+              name="trans_switch"
+              type="checkbox"
+              role="switch"
+              id="trans_switch"
+            />
+          </label>
+
+          <label for="ActChange">
+            <abbr
+              title="Modifier l'acte, la scène ou la section associée à ce plan"
+              >Associé</abbr
+            >
+            à :
+            <select name="ActChange" id="ActChange"></select>
+            <select name="sceneChange" id="sceneChange"></select>
+            <select name="sectionChange" id="sectionChange"></select>
+          </label>
+          <label for="confirmPartMove">
+            <input
+              name="confirmPartMove"
+              type="button"
+              class="outline contrast"
+              id="confirmPartMove"
+              value="Déplacer"
+              disabled
+            />
+            <small
+              >Déplace le plan à l'emplacement précisé plus haut. Si le plan
+              prend la place d'un autre, ce dernier est placé après.</small
+            >
+          </label>
+          <hr />
+          <label for="deleteScene">
+            <input
+              name="deleteScene"
+              type="button"
+              class="outline contrast deleteScene"
+              title="Supprimer le plan actuellement chargé"
+              value="Supprimer"
+            />
+            <small>Supprimer ce plan.</small>
+          </label>
+          <label for="saveBtn">
+            <input
+              name="saveBtn"
+              type="button"
+              class="outline primary saveBtn"
+              value="Sauvegarder"
+              disabled
+            />
+            <small>Sauvegarder ce plan.</small>
+          </label>
+        </form>
+        <form id="actorProperties">
+          <h6>Propriétés comédien·ne</h6>
+          <div class="flex">
+            <div id="propertiesActorIconPreview"></div>
+            <p>
+              <span class="propertiesActorName"></span>
+            </p>
+          </div>
+          <fieldset autocomplete="off" class="objectPropPanel">
+            <label for="properties_actor_deselect">
+              <small
+                >Pour désélectionner <span class="propertiesActorName"></span>,
+                appuyer sur la touche <kbd>Echap</kbd></small
+              >
+            </label>
+            <label for="propertiesActorCharacterInput">
+              Personnage :
+              <select
+                name="propertiesActorCharacterInput"
+                id="propertiesActorCharacterInput"
+                title="Si le choix par défaut ne convient pas, choisir un personnage pour le ou la comédienne"
+                aria-label="Si le choix par défaut ne convient pas, choisir un personnage pour le ou la comédienne"
+              ></select>
+            </label>
+
+            <label for="propertiesActorCharacterCostumeInput">
+              Tenues du personnage :
+              <select
+                name="propertiesActorCharacterCostumeInput"
+                id="propertiesActorCharacterCostumeInput"
+                title="Si le choix par défaut ne convient pas, choisir un costume pour le ou la comédienne"
+                aria-label="Si le choix par défaut ne convient pas, choisir un costume pour le ou la comédienne"
+              ></select>
+            </label>
+            <label for="propertiesActorCostumeInput">
+              Toutes les tenues :
+              <select
+                name="propertiesActorCostumeInput"
+                id="propertiesActorCostumeInput"
+                title="Si le choix par défaut ne convient pas, choisir un costume pour le ou la comédienne"
+                aria-label="Si le choix par défaut ne convient pas, choisir un costume pour le ou la comédienne"
+              ></select>
+            </label>
+            <!-- <input
+              id="propertiesConfirm"
+              type="button"
+              value="Confirmer"
+              disabled
+            /> -->
+
+            <small id="propertiesDisplaySelected"></small>
+            <hr />
+            <label for="propertiesActorNewAction"
+              >Actions :
+              <div id="propertiesActorActionSlots"></div>
+            </label>
+            <label for="propertiesActorNewAction">
+              <input
+                name="propertiesActorNewAction"
+                id="propertiesActorNewAction"
+                type="button"
+                aria-label="Ajouter une nouvelle action"
+                title="Ajouter une nouvelle action"
+                class="material-symbols-rounded outline primary"
+                value="add"
+              />
+            </label>
+            <fieldset
+              autocomplete="off"
+              for="propertiesActorActionMenu"
+              id="propertiesActorActionMenu"
+            >
+              <fieldset id="actionForm" autocomplete="off">
+                <label for="propertiesActorInteractionCancel">
+                  <input
+                    id="propertiesActorInteractionCancel"
+                    type="button"
+                    class="outline secondary material-symbols-rounded"
+                    value="undo"
+                  />
+                  <small>Annuler</small>
+                </label>
+                <label for="propertiesActorActionNameInput">
+                  Nom :
+                  <i class="propertiesActorName"></i>...
+                  <input
+                    name="propertiesActorActionNameInput"
+                    id="propertiesActorActionNameInput"
+                    type="text"
+                    title="Décrire succinctement l'action à faire par un verbe conjugué au présent de l'indicatif"
+                    aria-label="Décrire succinctement l'action à faire par un verbe conjugué au présent de l'indicatif"
+                    placeholder="fait quelque chose"
+                    autocomplete="off"
+                  />
+                </label>
+                <label for="propertiesActorActionComment">
+                  Commentaire :
+                  <textarea
+                    name="propertiesActorActionComment"
+                    id="propertiesActorActionComment"
+                    title="Précision ou commentaire concernant l'action"
+                    aria-label="Précision ou commentaire concernant l'action"
+                    placeholder="Précision sur l'action"
+                    autocomplete="off"
+                    maxlength="200"
+                  ></textarea>
+                </label>
+                <label for="propertiesActorInteractionSwitch">
+                  Interaction ?
+                  <input
+                    autocomplete="off"
+                    role="switch"
+                    type="checkbox"
+                    name="propertiesActorInteractionSwitch"
+                    title="Est-ce une interaction avec un objet ou bien une ou plusieurs personnes ?"
+                    aria-label="Est-ce une interaction avec un objet ou bien une ou plusieurs personnes ?"
+                    id="propertiesActorInteractionSwitch"
+                  />
+                </label>
+                <fieldset
+                  id="propertiesActorInteractionMenu"
+                  autocomplete="off"
+                >
+                  <label for="pr_toggleObject">
+                    Avec quoi ?
+                    <input
+                      autocomplete="off"
+                      role="switch"
+                      type="checkbox"
+                      name="pr_toggleObject"
+                      title="Est-ce un objet ?"
+                      aria-label="Est-ce un objet ?"
+                      id="pr_toggleObject"
+                    />
+                  </label>
+                  <label for="propertiesActorInteractionObjectInput">
+                    <select
+                      name="propertiesActorInteractionObjectInput"
+                      id="propertiesActorInteractionObjectInput"
+                      title="Choisir l'objet présent sur scène avec lequel l'interaction a lieu"
+                      autocomplete="off"
+                    >
+                      <option value="">Rien</option>
+                      <hr />
+                      <option value="stool-0">Tabouret 1</option>
+                      <option value="stool-1">Tabouret 2</option>
+                      <option value="stool-2">Tabouret 3</option>
+                      <option value="stool-3">Tabouret 4</option>
+                      <option value="stool-4">Tabouret 5</option>
+                      <option value="stool-5">Tabouret 6</option>
+                      <hr />
+                      <option value="chair-0">Chaise 1</option>
+                      <option value="chair-1">Chaise 2</option>
+                      <option value="chair-2">Chaise 3</option>
+                      <option value="chair-3">Chaise 4</option>
+                      <option value="chair-4">Chaise 5</option>
+                      <option value="chair-5">Chaise 6</option>
+                      <hr />
+                      <option value="couch">Banc</option>
+                      <hr />
+                      <option value="table">Table</option>
+                      <hr />
+                    </select>
+                  </label>
+                  <label for="pr_togglePerson">
+                    Avec qui ?
+                    <input
+                      autocomplete="off"
+                      role="switch"
+                      type="checkbox"
+                      name="pr_togglePerson"
+                      title="Est-ce une personne ?"
+                      aria-label="Est-ce une personne ?"
+                      id="pr_togglePerson"
+                    />
+                  </label>
+                  <label for="propertiesActorInteractionPersonInput">
+                    <select
+                      id="propertiesActorInteractionPersonInput"
+                      class="dropdown"
+                    >
+                      <option value="">Personne</option>
+                      <option value="all">Tout le monde</option>
+                      <option value="public">Public</option>
+                      <option value="actors">Comédien·nes</option>
+                      <hr />
+                    </select>
+                  </label>
+                </fieldset>
+                <label for="propertiesActorInteractionConfirm">
+                  <input
+                    id="propertiesActorInteractionConfirm"
+                    type="button"
+                    class="outline primary material-symbols-rounded"
+                    value="check"
+                    disabled
+                  />
+                  <small>Confirmer</small>
+                </label>
+              </fieldset>
+            </fieldset>
+          </fieldset>
+        </form>
+        <form id="propProperties"></form>
+      </div>
+    </div>
+    <div class="planFooter container-fluid">
+      <fieldset id="sceneMenu" role="group">
+        <input
+          type="button"
+          title="Accéder à la première scène"
+          data-tooltip="Accéder à la première scène"
+          id="prevScn"
+          class="outline primary material-symbols-rounded"
+          value="chevron_left"
+        />
+        <input
+          type="button"
+          id="playScreenBtn"
+          class="outline primary material-symbols-rounded"
+          value="menu"
+          title="Revenir au plan précédent"
+        />
+        <input
+          type="button"
+          id="newFileBtn"
+          class="outline primary material-symbols-rounded"
+          value="library_add"
+          title="Créer un nouveau plan"
+        />
+        <select
+          name="sceneSelection_dropdown"
+          id="sceneSelection_dropdown"
+          title="Accès rapide à une scène"
+        ></select>
+        <input
+          type="button"
+          class="saveBtn outline primary material-symbols-rounded"
+          value="save"
+          title="Sauvegarder les changements apportés sur ce plan"
+          disabled
+        />
+        <input
+          type="button"
+          class="deleteScene outline primary material-symbols-rounded"
+          value="delete"
+          title="Supprimer le plan actuellement chargé"
+        />
+        <input
+          type="button"
+          id="nextScn"
+          class="outline primary material-symbols-rounded"
+          value="chevron_right"
+          title="Passer au plan suivant"
+        />
+      </fieldset>
+    </div>
+
+    <!-- MODAL ET AUTRES POPOVER -->
+    <dialog id="dialog">
+      <article>
+        <header id="dialogHeader"></header>
+        <main id="dialogMain"></main>
+        <footer id="dialogFooter"></footer>
+      </article>
+    </dialog>
+    <div class="container" id="promptWin">
+      <article id="prompText"></article>
+    </div>
+    <div class="container" id="newFilePrompt">
+      <article>
+        <h5>Créer plan pour :</h5>
+        <form id="newMapType" autocomplete="off">
+          <fieldset>
+            <label>
+              <input type="radio" value="scn" name="newMapType" />
+              nouvelle section de cette scène
+            </label>
+            <label>
+              <input type="radio" name="newMapType" value="trs" />
+              nouvelle transition de cette scène
+            </label>
+            <label>
+              <input type="radio" name="newMapType" value="sce" />
+              nouvelle scène (à la suite l'actuelle)
+            </label>
+            <label>
+              <input type="radio" name="newMapType" value="act" />
+              nouvel acte (à la suite de l'actuel)
+            </label>
+          </fieldset>
+        </form>
+        <form autocomplete="off">
+          <fieldset>
+            <label>
+              <input
+                id="copyPlan"
+                name="copyPlan"
+                type="checkbox"
+                role="switch"
+              />
+              Créer une copie du plan actuel
+            </label>
+          </fieldset>
+        </form>
+
+        <fieldset role="group">
+          <button
+            type="button"
+            class="outline primary"
+            id="cancelNewMap"
+            data-tooltip="Annuler"
+          >
+            <span class="material-symbols-rounded">undo</span>
+          </button>
+          <button
+            type="button"
+            class="outline primary"
+            id="confirmNewMap"
+            data-tooltip="Confirmer"
+            disabled
+          >
+            <span class="material-symbols-rounded">check</span>
+          </button>
+        </fieldset>
+      </article>
+    </div>
+    <div id="miniMenu">
+      <fieldset class="miniMenuBtns" role="group">
+        <button class="outline primary" id="moveObj">
+          <span class="material-symbols-rounded">open_with</span>
+        </button>
+        <button class="outline primary" id="delObj">
+          <span class="material-symbols-rounded">delete</span>
+        </button>
+      </fieldset>
+    </div>
+
+    <svg style="display: none">
+      <symbol id="courFace" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M0 0h100v100H0z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="centreFace" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M100 0h100v100H100z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="jardinFace" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M200 0h100v100H200z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="estradeJardinFace" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M200 0h100v100H200z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="cour" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M0 100h100v100H0z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="centre" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M100 100h100v100H100z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="jardin" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M200 100h100v100H200z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="estradeJardinTop" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M200 100h100v100H200z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="estradeJardinBottom" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M200 100h100v100H200z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="courLointain" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M0 200h100v100H0z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="centreLointain" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M100 200h100v100H100z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="jardinLointain" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M200 200h100v100H200z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="escaliersJardin" viewBox="0 0 576 512">
+        <path
+          d="M384 64c0-17.7 14.3-32 32-32H544c17.7 0 32 14.3 32 32s-14.3 32-32 32H448v96c0 17.7-14.3 32-32 32H320v96c0 17.7-14.3 32-32 32H192v96c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32h96V320c0-17.7 14.3-32 32-32h96V192c0-17.7 14.3-32 32-32h96V64z"
+        />
+      </symbol>
+      <symbol id="pas">
+        <ellipse cx="0" cy="0" rx="8" ry="4" fill="currentColor" />
+        <circle cx="11" cy="0" r="3" fill="currentColor" />
+      </symbol>
+    </svg>
+    <script src="script/main_plans.js" type="module"></script>
+  </body>
+</html>

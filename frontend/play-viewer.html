@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <title>Mise en scène</title>
+    <!-- BALISES META -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content="Mise en scène" />
+    <meta property="og:site_name" content="" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="" />
+    <meta property="og:image" content="" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta
+      property="og:description"
+      content="Visualiser la mise en scène de la pièce sélectionnée"
+    />
+    <meta
+      name="Description"
+      content="Visualiser la mise en scène de la pièce sélectionnée"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..400,0..1,-50..200"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..800,0..1,0..1,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="/frontend/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/frontend/favicon.svg" />
+    <link rel="apple-touch-icon" href="/frontend/apple-touch-icon.png" />
+    <link rel="manifest" href="/frontend/webmanifest" />
+  </head>
+
+  <body>
+    <header class="container-fluid planHeader">
+      <nav class="container viewNav">
+        <ul>
+          <li>
+            <a
+              class="contrast toggleTheme"
+              aria-label="Changer le thème"
+              data-tooltip="Changer le thème"
+              data-placement="right"
+              data-theme-toggle
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 32 32"
+                fill="currentColor"
+                class="icon-theme-toggle"
+              >
+                <clipPath id="theme-toggle-cutout">
+                  <path d="M0-11h25a1 1 0 0017 13v30H0Z"></path>
+                </clipPath>
+                <g clip-path="url(#theme-toggle-cutout)">
+                  <circle cx="16" cy="16" r="8.4"></circle>
+                  <path
+                    d="M18.3 3.2c0 1.3-1 2.3-2.3 2.3s-2.3-1-2.3-2.3S14.7.9 16 .9s2.3 1 2.3 2.3zm-4.6 25.6c0-1.3 1-2.3 2.3-2.3s2.3 1 2.3 2.3-1 2.3-2.3 2.3-2.3-1-2.3-2.3zm15.1-10.5c-1.3 0-2.3-1-2.3-2.3s1-2.3 2.3-2.3 2.3 1 2.3 2.3-1 2.3-2.3 2.3zM3.2 13.7c1.3 0 2.3 1 2.3 2.3s-1 2.3-2.3 2.3S.9 17.3.9 16s1-2.3 2.3-2.3zm5.8-7C9 7.9 7.9 9 6.7 9S4.4 8 4.4 6.7s1-2.3 2.3-2.3S9 5.4 9 6.7zm16.3 21c-1.3 0-2.3-1-2.3-2.3s1-2.3 2.3-2.3 2.3 1 2.3 2.3-1 2.3-2.3 2.3zm2.4-21c0 1.3-1 2.3-2.3 2.3S23 7.9 23 6.7s1-2.3 2.3-2.3 2.4 1 2.4 2.3zM6.7 23C8 23 9 24 9 25.3s-1 2.3-2.3 2.3-2.3-1-2.3-2.3 1-2.3 2.3-2.3z"
+                  ></path>
+                </g></svg
+            ></a>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            <a href="/frontend/index.html"><strong>Scénographe</strong></a>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            <a
+              id="loga"
+              href="login.html"
+              class="secondary"
+              aria-label="Connexion"
+              data-tooltip="Connexion"
+              data-placement="left"
+              ><span class="material-symbols-rounded"> account_circle </span></a
+            >
+            <details id="userMenu" class="dropdown">
+              <summary id="username"></summary>
+              <ul dir="rtl">
+                <li><a href="editor-select.html">Éditeur</a></li>
+                <li><a id="disco" href="index.html">Déconnexion</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <div class="container-fluid mainMenu" id="playForm">
+      <form autocomplete="off">
+        <h2>Informations sur la pièce</h2>
+        <fieldset>
+          <label for="playNameInput">
+            Nom de la pièce*
+            <input
+              required
+              type="text"
+              name="playNameInput"
+              id="playNameInput"
+              aria-label="Nom de la pièce"
+            />
+            <small>*Champ requis</small>
+          </label>
+          <label for="playAuthorInput">
+            Autrice ou auteur (si œuvre collective, séparer les noms par des
+            virgules)
+            <input
+              type="text"
+              name="playAuthorInput"
+              id="playAuthorInput"
+              aria-label="Auteur·s ou autrice·s (séparé·es par des virgules)"
+            />
+            <small>
+              Autorités détectées :
+              <span id="playAuthorsList"></span
+            ></small>
+          </label>
+          <fieldset role="group">
+            <label for="playEditionInput">
+              Édition
+              <input
+                type="text"
+                name="playEditionInput"
+                id="playEditionInput"
+                aria-label="Édition"
+              />
+            </label>
+            <label for="playTranslationInput">
+              Traduction
+              <input
+                type="text"
+                name="playTranslationInput"
+                id="playTranslationInput"
+                aria-label="Traduction"
+              />
+            </label>
+            <label for="playActsNumber">
+              Nombre <span id="playActsNumber_label">d'actes</span>
+              <input
+                type="number"
+                name="playActsNumber"
+                id="playActsNumber"
+                min="1"
+                value="1"
+                aria-label="Nombre d'actes"
+              />
+            </label>
+          </fieldset>
+          <label for="actDenominationType">
+            <input
+              name="actDenominationType"
+              id="actDenominationType"
+              type="checkbox"
+              role="switch"
+              aria-label="La pièce est divisée en parties plutôt qu'en actes"
+            />
+            La pièce est divisée en parties plutôt qu'en actes
+          </label>
+        </fieldset>
+        <fieldset role="group">
+          <button type="button" class="outline primary" id="playForm_returnBtn">
+            <span class="material-symbols-rounded outline primary"
+              >arrow_back</span
+            >
+          </button>
+          <button type="button" class="outline primary" id="playFormConfirmBtn">
+            <span class="material-symbols-rounded">check</span>
+          </button>
+        </fieldset>
+      </form>
+    </div>
+    <div id="playScreen" class="container-fluid mainMenu">
+      <article>
+        <header>
+          <hgroup>
+            <h2 class="playNameSlot"></h2>
+            <p id="authorsSlot"></p>
+          </hgroup>
+        </header>
+        <ul id="playDescriptionSlot">
+          <li id="actNumSlot"></li>
+        </ul>
+      </article>
+    </div>
+    <div class="container tutorial">
+      <p>Cliquer sur une icône pour obtenir des informations.</p>
+      <p>
+        Les icônes désaturées indiquent la position dans la scène précédente.
+      </p>
+    </div>
+    <div id="actsTable" class="container-fluid"></div>
+    <div id="plan">
+      <div id="legend">
+        <button id="legend-close">
+          <span class="material-symbols-rounded muted"> close </span>
+        </button>
+        <div id="lgW">
+          <h5>Comédien·nes</h5>
+          <dl class="dl-legend" id="lgd-act"></dl>
+          <hr />
+          <h5>Objets</h5>
+          <dl class="dl-legend" id="lgd-prp"></dl>
+          <dl></dl>
+        </div>
+      </div>
+      <div class="stage-viewer">
+        <div class="coulisse">
+          <div class="estradeCoulisse"></div>
+        </div>
+
+        <div class="loge"></div>
+        <div class="public">
+          <div class="gradinsCour"></div>
+          <div class="bancPublicArriereCour"></div>
+          <div class="bancPublicAvantCour"></div>
+          <div class="bancPublicArriereCentre"></div>
+          <div class="bancPublicAvantCentre"></div>
+          <div class="regie"></div>
+          <div class="gradinsCentre"></div>
+        </div>
+
+        <div class="entree">
+          <div class="porteLoge"></div>
+          <div class="bancRetardataires"></div>
+        </div>
+
+        <div class="courFace">
+          <div class="ligneRepere0"></div>
+        </div>
+
+        <div class="centreFace">
+          <div class="ligneRepere1"></div>
+        </div>
+
+        <div class="jardinFace">
+          <div class="ligneRepere2"></div>
+          <div class="estradeJardinFace"></div>
+        </div>
+
+        <div class="cour">
+          <div class="renfoncementCour"></div>
+        </div>
+
+        <div class="centre"></div>
+        <div class="centreLointain"></div>
+
+        <div class="jardin">
+          <div class="estradeJardinTop"></div>
+          <div class="escaliersJardin"></div>
+          <div class="estradeJardinBottom"></div>
+        </div>
+
+        <div class="courLointain"></div>
+
+        <div class="jardinLointain">
+          <div class="estradeJardinLointain"></div>
+        </div>
+      </div>
+      <div id="directions">
+        <button id="directions-close">
+          <span class="material-symbols-rounded muted"> close </span>
+        </button>
+        <div id="drW">
+          <h5>Actions</h5>
+          <div id="actions"></div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid" id="mapPlayName">
+      <hgroup>
+        <!-- <h4 class="playNameSlot"></h4> -->
+        <p id="lastEdited"></p>
+      </hgroup>
+    </div>
+    <div id="mobileMenu" class="container-fluid no-print">
+      <fieldset role="group">
+        <input
+          type="button"
+          value="Légende"
+          class="outline primary legend-open"
+        />
+        <input
+          type="button"
+          value="Montrer déplacements"
+          class="outline primary showPath"
+        />
+        <input
+          type="button"
+          value="Actions"
+          class="outline primary directions-open directions-open"
+        />
+      </fieldset>
+      <p>
+        Toucher une icône sur le plan pour obtenir les informations associées
+      </p>
+      <p>
+        Les icônes désaturées correspondent à la position dans la scène
+        précédente.
+      </p>
+    </div>
+    <div class="planFooter container-fluid no-print">
+      <fieldset id="sceneMenu" role="group">
+        <input
+          type="button"
+          title="Plan précédent"
+          data-tooltip="Plan précédent"
+          id="prevScn"
+          class="outline primary material-symbols-rounded"
+          value="chevron_left"
+        />
+        <input
+          type="button"
+          id="playScreenBtn"
+          class="outline primary material-symbols-rounded"
+          value="menu"
+          title="Ouvrir le menu de navigation"
+          aria-label="Ouvrir le menu de navigation"
+        />
+        <select
+          name="sceneSelection_dropdown"
+          id="sceneSelection_dropdown"
+          title="Accès rapide à une section"
+          aria-label="Accès rapide à une section"
+        ></select>
+        <input
+          type="button"
+          value="route"
+          class="outline primary material-symbols-rounded showPath hideInMob"
+        />
+        <input
+          type="button"
+          id="nextScn"
+          class="outline primary material-symbols-rounded"
+          value="chevron_right"
+          title="Plan suivant"
+          data-tooltip="Plan suivant"
+        />
+      </fieldset>
+    </div>
+
+    <!-- MODAL ET AUTRES POPOVER -->
+    <dialog id="dialog">
+      <article>
+        <header id="dialogHeader"></header>
+        <main id="dialogMain"></main>
+        <footer id="dialogFooter"></footer>
+      </article>
+    </dialog>
+    <div class="container" id="promptWin">
+      <article id="prompText"></article>
+    </div>
+
+    <div class="burgerMenu">
+      <aside>
+        <nav>
+          <ul class="burgerUl">
+            <li><a href="./index.html">Accueil</a></li>
+            <li>
+              <a href="./play-viewer.html">Sommaire</a>
+            </li>
+            <li>
+              <ul>
+                <li><button class="outline legend-open">Legende</button></li>
+                <li>
+                  <button class="outline directions-open">Actions</button>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <button class="closeBurger">
+        <span class="material-symbols-rounded"> close </span>
+      </button>
+    </div>
+
+    <svg style="display: none">
+      <symbol id="courFace" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M0 0h100v100H0z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="centreFace" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M100 0h100v100H100z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="jardinFace" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M200 0h100v100H200z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="estradeJardinFace" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M200 0h100v100H200z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="cour" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M0 100h100v100H0z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="centre" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M100 100h100v100H100z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="jardin" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M200 100h100v100H200z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="estradeJardinTop" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M200 100h100v100H200z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="estradeJardinBottom" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M200 100h100v100H200z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="courLointain" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M0 200h100v100H0z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="centreLointain" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M100 200h100v100H100z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="jardinLointain" viewBox="0 0 300 300">
+        <path fill="currentColor" d="M200 200h100v100H200z" />
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="30"
+          d="M0 0h300v300H0z"
+        />
+        <path
+          stroke="currentColor"
+          stroke-width="15"
+          d="M100 0v300M200 0v300M0 100h300M0 200h300"
+        />
+      </symbol>
+      <symbol id="escaliersJardin" viewBox="0 0 576 512">
+        <path
+          d="M384 64c0-17.7 14.3-32 32-32H544c17.7 0 32 14.3 32 32s-14.3 32-32 32H448v96c0 17.7-14.3 32-32 32H320v96c0 17.7-14.3 32-32 32H192v96c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32h96V320c0-17.7 14.3-32 32-32h96V192c0-17.7 14.3-32 32-32h96V64z"
+        />
+      </symbol>
+    </svg>
+
+    <!-- <button id="testBtn">Test button</button> -->
+
+    <!-- finir les catalogues -->
+    <script src="script/view_viewer.js" type="module"></script>
+  </body>
+</html>
