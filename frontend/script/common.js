@@ -158,6 +158,18 @@ export function themeSwitch(button, icon) {
 
     // update theme attribute on HTML to switch theme in CSS
     document.querySelector("html").setAttribute("data-theme", newTheme);
+    const darkSources = document.querySelectorAll("source");
+    console.log(darkSources);
+
+    darkSources.forEach((source) => {
+      if (newTheme === "dark") {
+        source.media = "all"; // Force l'image sombre
+      } else if (newTheme === "light") {
+        source.media = "not all"; // Désactive l'image sombre
+      } else {
+        source.media = "(prefers-color-scheme: dark)"; // Retour au mode auto
+      }
+    });
 
     // update in local storage
     localStorage.setItem("theme", newTheme);
