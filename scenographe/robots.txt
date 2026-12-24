@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /la-nuit-des-rois/
+Sitemap: https://j-silvestro.fr/scenographe/sitemap.xml

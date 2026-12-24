@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <title>Inscription</title>
+    <!-- BALISES META -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content="Connexion" />
+    <meta property="og:site_name" content="Scénographe" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://j-silvest.fr/scenographe/" />
+    <meta
+      property="og:image"
+      content="https://j-silvest.fr/scenographe/ogimage.webp"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta
+      property="og:image:alt"
+      content="Scénographe, application web pour enregistrer et partager votre mise en scène"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Scénographe" />
+    <meta
+      name="twitter:description"
+      content="Scénographe, application web pour enregistrer et partager votre mise en scène"
+    />
+    <meta
+      name="twitter:image"
+      content="https://j-silvest.fr/scenographe/ogimage.webp"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Scénographe, application web pour enregistrer et partager votre mise en scène"
+    />
+    <meta property="og:description" content="Créer un nouveau compte" />
+    <meta name="Description" content="Créer un nouveau compte" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..400,0..1,-50..200"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Recursive:wght@300..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+  </head>
+
+  <body data-index="-1" class="container-fluid">
+    <header class="container">
+      <nav class="container viewNav">
+        <ul>
+          <li>
+            <a
+              class="contrast toggleTheme"
+              aria-label="Changer le thème"
+              data-tooltip="Changer le thème"
+              data-placement="right"
+              data-theme-toggle
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 32 32"
+                fill="currentColor"
+                class="icon-theme-toggle"
+              >
+                <clipPath id="theme-toggle-cutout">
+                  <path d="M0-11h25a1 1 0 0017 13v30H0Z"></path>
+                </clipPath>
+                <g clip-path="url(#theme-toggle-cutout)">
+                  <circle cx="16" cy="16" r="8.4"></circle>
+                  <path
+                    d="M18.3 3.2c0 1.3-1 2.3-2.3 2.3s-2.3-1-2.3-2.3S14.7.9 16 .9s2.3 1 2.3 2.3zm-4.6 25.6c0-1.3 1-2.3 2.3-2.3s2.3 1 2.3 2.3-1 2.3-2.3 2.3-2.3-1-2.3-2.3zm15.1-10.5c-1.3 0-2.3-1-2.3-2.3s1-2.3 2.3-2.3 2.3 1 2.3 2.3-1 2.3-2.3 2.3zM3.2 13.7c1.3 0 2.3 1 2.3 2.3s-1 2.3-2.3 2.3S.9 17.3.9 16s1-2.3 2.3-2.3zm5.8-7C9 7.9 7.9 9 6.7 9S4.4 8 4.4 6.7s1-2.3 2.3-2.3S9 5.4 9 6.7zm16.3 21c-1.3 0-2.3-1-2.3-2.3s1-2.3 2.3-2.3 2.3 1 2.3 2.3-1 2.3-2.3 2.3zm2.4-21c0 1.3-1 2.3-2.3 2.3S23 7.9 23 6.7s1-2.3 2.3-2.3 2.4 1 2.4 2.3zM6.7 23C8 23 9 24 9 25.3s-1 2.3-2.3 2.3-2.3-1-2.3-2.3 1-2.3 2.3-2.3z"
+                  ></path>
+                </g></svg
+              ><span>Thème</span></a
+            >
+          </li>
+        </ul>
+        <ul>
+          <li>
+            <a href="/scenographe/index.html"><strong>Scénographe</strong></a>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            <a
+              id="loga"
+              href="login.html"
+              class="secondary"
+              aria-label="Connexion"
+              data-tooltip="Connexion"
+              data-placement="left"
+              ><span>Connexion</span
+              ><span class="material-symbols-rounded"> account_circle </span></a
+            >
+            <details id="userMenu" class="dropdown">
+              <summary id="username"></summary>
+              <ul id="user-ul" dir="rtl">
+                <li><a href="./my-account.html">Mon compte</a></li>
+                <li><a id="disco" href="./index.html">Se déconnecter</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+      <h1>Créer un nouveau compte lecteur</h1>
+    </header>
+    <main class="form">
+      <article>
+        <form>
+          <label for="email">
+            E-mail
+            <input
+              id="email"
+              type="email"
+              name="email"
+              placeholder="adresse e-mail"
+              aria-label="E-mail"
+              autocomplete="off"
+              required
+            />
+          </label>
+          <label for="username">
+            Pseudonyme
+            <input
+              type="text"
+              name="username"
+              placeholder="Pseudonyme"
+              aria-label="Nom d’utilisateur ou d’utilisatrice"
+              autocomplete="off"
+              minlength="2"
+              maxlength="60"
+              required
+            />
+          </label>
+
+          <label class="pwd" for="password">
+            Mot de passe (8 caractères minimum)
+            <input
+              type="password"
+              name="password"
+              placeholder="Mot de passe"
+              aria-label="Password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="60"
+              required
+            />
+            <div class="password-icon vis-on">
+              <i>
+                <span class="material-symbols-rounded">visibility</span>
+              </i>
+            </div>
+            <div class="password-icon vis-off">
+              <i>
+                <span class="material-symbols-rounded">visibility_off</span>
+              </i>
+            </div>
+          </label>
+          <label class="pwd" for="confirmPassword">
+            Confirmation du mot de passe
+            <input
+              type="password"
+              name="confirmPassword"
+              placeholder="Confirmation du mot de passe"
+              aria-label="Confirmation du mot de passe"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="60"
+              required
+            />
+            <div class="password-icon vis-on">
+              <i>
+                <span class="material-symbols-rounded">visibility</span>
+              </i>
+            </div>
+            <div class="password-icon vis-off">
+              <i>
+                <span class="material-symbols-rounded">visibility_off</span>
+              </i>
+            </div>
+          </label>
+          <button type="submit">Créer compte</button>
+        </form>
+        <p id="status"></p>
+        <div id="success">
+          <p><span class="material-symbols-rounded"> check_circle </span></p>
+          <p>
+            Les informations de votre compte ont bien été enregistrées créé. Un
+            e-mail de confirmation vous a été envoyé, veuillez le consulter et
+            suivre le lien qu’il contient pour finaliser votre inscription.
+          </p>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <nav>
+        <ul>
+          <li>
+            <small><a href="about.html">À propos</a></small>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            <small
+              ><a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://github.com/landry-viriamu/scenographe.git"
+              >
+                <picture>
+                  <source
+                    srcset="github-logos/GitHub_Lockup_White.svg"
+                    media="(prefers-color-scheme: dark)"
+                  />
+                  <img
+                    src="github-logos/GitHub_Lockup_Black.svg"
+                    alt="accès dépôt github"
+                  />
+                </picture> </a
+            ></small>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            <small><a href="legal-notices.html">Mentions légales</a></small>
+          </li>
+        </ul>
+      </nav>
+      <div class="footerBottom">
+        <small
+          >Scénographe © 2026 by
+          <a href="https://example.com">Jérémie Silvestro</a></small
+        >
+      </div>
+    </footer>
+    <script src="/scenographe/script/theme.js" defer></script>
+    <script src="/scenographe/script/inscription.js" defer></script>
+  </body>
+</html>

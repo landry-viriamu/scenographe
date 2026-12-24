@@ -7,18 +7,44 @@ if (!JWT_SECRET) {
 
 module.exports = (req, res, next) => {
   try {
-    const token = req.headers.authorization.split(" ")[1];
-    const decodedToken = jwt.verify(token, JWT_SECRET);
-    const userId = decodedToken.userId;
-    const userName = decodedToken.username;
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return res
+        .status(401)
+        .json({ error: "Authentification requise (en-tête Bearer manquant)." });
+    }
+
+    const token = authHeader.split(" ")[1];
+    if (!token) {
+      return res
+        .status(401)
+        .json({ error: "Jeton d'authentification manquant." });
+    }
+
+    const decodedToken = jwt.verify(token, JWT_SECRET, {
+      algorithms: ["HS256"],
+    });
+
     req.auth = {
-      userId: userId,
+      userId: decodedToken.userId,
+      username: decodedToken.username,
+      role: decodedToken.role,
     };
-    req.user = {
-      username: userName,
-    };
-    next();
+
+    // Conservé pour compatibilité avec votre contrôleur meCtrl.getUsername
+    // req.user = {
+    //   username: decodedToken.username,
+    // };
+
+    return next();
   } catch (error) {
-    res.status(401).json({ error });
+    if (error.name === "TokenExpiredError") {
+      return res
+        .status(401)
+        .json({ error: "Session expirée, veuillez vous reconnecter." });
+    }
+    return res
+      .status(401)
+      .json({ error: "Jeton d'authentification invalide." });
   }
 };
