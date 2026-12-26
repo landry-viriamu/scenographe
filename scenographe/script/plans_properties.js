@@ -1555,6 +1555,7 @@ function prevMap() {
               currentPartType = "trs";
               //et donne l'index max;
               index_currentPart = trans.length - 1;
+              return;
             } else {
               //sinon, trouve l'index max des scpts et affecte-la
               let scpt =

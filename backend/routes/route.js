@@ -33,7 +33,13 @@ router.get("/mongo", (req, res) => {
 });
 
 // --- Authentification & vérification e-mail ---
-router.post("/auth/signup", emailActionLimiter, userCtrl.signup);
+
+// router.post("/auth/signup", emailActionLimiter, userCtrl.signup);
+
+// Validation de l'inscription via le lien reçu par mail (publique)
+router.post("/signup-invite", authCtrl.signupWithInvite);
+
+//login avec limiteur
 router.post("/auth/login", loginLimiter, userCtrl.login);
 
 router.post("/forgot-password", emailActionLimiter, mailerCtrl.passwordReset);
@@ -46,9 +52,45 @@ router.post(
   mailerCtrl.resendVerificationEmail,
 );
 
+//admin
+// Envoi de l'invitation (réservé à un admin connecté)
+router.post("/invite", auth, authorizeRole("admin"), userCtrl.sendInvite);
+//obtenir informations sur tous les utilisateurs
+router.get(
+  "/users/admin-list",
+  auth,
+  authorizeRole("admin"),
+  userCtrl.getAdminUsersList,
+);
+//mise à jour du rôle d'un util
+router.patch(
+  "/users/:id/role",
+  auth,
+  authorizeRole("admin"),
+  userCtrl.updateUserRole,
+);
+
 // --- Utilisateurs ---
 router.get("/me", auth, meCtrl.getUsername);
 router.get("/users", auth, canEdit, userCtrl.getAllUsers);
+router.patch(
+  "/me/email",
+  auth,
+  authorizeRole("viewer", "editor"),
+  meCtrl.updateMyEmail,
+);
+router.patch(
+  "/me/password",
+  auth,
+  authorizeRole("viewer", "editor"),
+  meCtrl.updateMyPassword,
+);
+router.delete(
+  "/me",
+  auth,
+  authorizeRole("viewer", "editor"),
+  meCtrl.deleteMyAccount,
+);
 
 // --- PlayIDs ---
 router.get("/playids/:id", playidsCtrl.getOnePlayids);

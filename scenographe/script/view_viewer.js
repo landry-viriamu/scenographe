@@ -224,7 +224,7 @@ function UserInterface() {
   }
   attributes = {
     attType: ["href"],
-    attValue: ["./admin-dashboard.html"],
+    attValue: ["./admin.html"],
   };
   if (role === "admin") {
     const li = com.createHtmlElement("li");
@@ -1184,7 +1184,7 @@ function updateSceneSelectionDropdown() {
       com.createHtmlElement("hr", null, null, sceneSelection_dropdown);
     }
     let actNumber;
-    if (playData.playMetadata.actDenominationType === false) {
+    if (!playData.playMetadata.actDenominationType) {
       actNumber = com.intToRoman(actIndex + 1);
     } else {
       actNumber = actIndex + 1;
@@ -1244,7 +1244,12 @@ function updateSceneSelectionDropdown() {
       // value++;
       //pour chaque transition
       for (let tpartI = 0; tpartI < scene.sceneTransitions.length; tpartI++) {
-        const actNumber = com.intToRoman(actIndex + 1);
+        let actNumber;
+        if (!playData.playMetadata.actDenominationType) {
+          actNumber = com.intToRoman(actIndex + 1);
+        } else {
+          actNumber = actIndex + 1;
+        }
         const transition = scene.sceneTransitions[tpartI];
         partName = `Transition ${tpartI + 1}`;
         if (
@@ -1496,6 +1501,13 @@ function loadMap(aci, sci, spi, typ) {
   //props
   if (propsPlaced.length > 0) {
     //pour chaque prop dans les données de cette map
+    for (let index = 0; index < propsArray.length; index++) {
+      let id = `prp${index}-plan`;
+      let icon = document.getElementById(id);
+      if (icon) {
+        icon.remove();
+      }
+    }
     for (let i = 0; i < propsPlaced.length; i++) {
       const prop = propsPlaced[i];
       //récupérer des données pour placer l'objet
@@ -1506,14 +1518,6 @@ function loadMap(aci, sci, spi, typ) {
       const originalId = prop.objectContent;
 
       let placedPropIcon;
-
-      for (let index = 0; index < propsArray.length; index++) {
-        let id = `prp${index}-plan`;
-        let icon = document.getElementById(id);
-        if (icon) {
-          icon.remove();
-        }
-      }
 
       placedPropIcon = cloneCreator(originalId, "prp");
 
@@ -1526,13 +1530,13 @@ function loadMap(aci, sci, spi, typ) {
         top: top,
         PointerEvents: "auto",
       });
-      let type = "prp";
 
       function objectFunSelect(e) {
         startDialog("prp", originalId, indexes);
       }
       placedPropIcon.addEventListener("click", objectFunSelect, true);
     }
+
     function legPrp(propsPlaced) {
       const avecIndex = propsPlaced.map((item, index) => ({
         ...item,
@@ -1556,16 +1560,17 @@ function loadMap(aci, sci, spi, typ) {
     }
     legPrp(propsPlaced);
   }
-  for (let i = 0; i < propsArray.length; i++) {
-    const propPlai = propsPlaced.find((element) => element.objectContent === i);
-    if (!propPlai) {
-      let id = `prp${i}-plan`;
-      let icon = document.getElementById(id);
-      if (icon) {
-        icon.remove();
-      }
-    }
-  }
+  // for (let i = 0; i < propsArray.length; i++) {
+  //   const propPlai = propsPlaced.find((element) => element.objectContent === i);
+  //   if (!propPlai) {
+  //     let id = `prp${i}-plan`;
+  //     let icon = document.getElementById(id);
+  //     if (icon) {
+  //       icon.remove();
+  //     }
+  //   }
+  // }
+
   //Placement des actors
   lgAct.innerHTML = ""; //tout nettoyer
   if (actorsPlaced.length > 0) {
@@ -2343,6 +2348,8 @@ function prevMap() {
           //nous sommes au min du tableau act
           return; //ENDPOINT
         } else {
+          console.log("pass");
+
           //peut continuer à descendre dans actes
           index_currentAct--;
           checkBoundaries();
@@ -2350,18 +2357,23 @@ function prevMap() {
           let scen = playData.acts[index_currentAct].scenes;
           //si oui,
           if (scen.length > 0) {
+            console.log("pass");
             //prend la dernière scène de l'acte précédent
             index_currentScene = scen.length - 1;
             //vérifie si transition
+            console.log(index_currentScene);
             let trans =
               playData.acts[index_currentAct].scenes[index_currentScene]
                 .sceneTransitions;
             if (trans.length > 0) {
+              console.log("pass");
               //si oui, bascule en type transition
               currentPartType = "trs";
               //et donne l'index max;
               index_currentPart = trans.length - 1;
+              return;
             } else {
+              console.log("pass");
               //sinon, trouve l'index max des scpts et affecte-la
               let scpt =
                 playData.acts[index_currentAct].scenes[index_currentScene]
@@ -4055,6 +4067,10 @@ function compose_indexedModalContent(prefix, playi, indexes) {
         }
         if (indexesChr[1] === maxsc3 && indexesChr[0] < maxact3) {
           indexesChr[0]++;
+          maxsc3 = playData.acts[indexesChr[0]].scenes.length;
+          maxsc3 = maxsc3 > 0 ? maxsc3 - 1 : maxsc3;
+          //on change d'acte, il faut recalculer sc3
+
           indexesChr[1] = 0;
         }
       }

@@ -226,7 +226,7 @@ function UserInterface() {
   }
   attributes = {
     attType: ["href"],
-    attValue: ["./admin-dashboard.html"],
+    attValue: ["./admin.html"],
   };
   if (role === "admin") {
     const li = com.createHtmlElement("li");

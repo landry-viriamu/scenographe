@@ -5,7 +5,12 @@ const tokenSchema = new mongoose.Schema(
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: true,
+      required: false,
+    },
+    email: {
+      type: String,
+      lowercase: true,
+      trim: true,
     },
     tokenHash: {
       type: String,
@@ -14,7 +19,7 @@ const tokenSchema = new mongoose.Schema(
     },
     type: {
       type: String,
-      enum: ["verify", "reset"],
+      enum: ["verify", "reset", "invite"],
       required: true,
     },
     expiresAt: {

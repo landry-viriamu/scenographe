@@ -60,8 +60,25 @@ async function sendVerificationEmail(to, rawToken) {
   });
 }
 
+async function sendInviteEmail(to, rawToken) {
+  const inviteLink = `${process.env.FRONTEND_URL}/signup.html?token=${encodeURIComponent(rawToken)}`;
+
+  return transporter.sendMail({
+    from: `"Mon Application" <${process.env.SMTP_USER}>`,
+    to,
+    subject: "Invitation à créer votre compte",
+    text: `Vous avez été invité à rejoindre l'application Scénographe. Créez votre compte via ce lien (valable 48h) : ${inviteLink}`,
+    html: `
+      <p>Vous avez été invité à rejoindre l'application.</p>
+      <p><a href="${inviteLink}">Créer mon compte</a></p>
+      <p>Ce lien est personnel et expire dans 48 heures.</p>
+    `,
+  });
+}
+
 module.exports = {
   transporter,
   sendPasswordResetEmail,
   sendVerificationEmail,
+  sendInviteEmail,
 };

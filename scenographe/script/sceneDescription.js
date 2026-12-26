@@ -126,30 +126,36 @@ function whitelistFilter() {
 
 function loadWL() {
   const index = playId_array.findIndex((objet) => objet.id === curPlay_id);
-  if (playId_array[index].whitelist) {
-    boolWL = true;
-    prevSaveBoolWL = true;
-    wlBtn.checked = true;
-    whitelist = playId_array[index].whitelist;
-  }
-  whitelist.forEach((user) => {
-    const username = user.username;
-    const id = user._id;
-    addUserToWLTable(username, id, true);
-    const boxTocheck = document.querySelector(`[data-id="${CSS.escape(id)}"]`);
-    if (boxTocheck) {
-      boxTocheck.checked = true;
+  if (playId_array[index]) {
+    if (playId_array[index].whitelist) {
+      boolWL = true;
+      prevSaveBoolWL = true;
+      wlBtn.checked = true;
+      whitelist = playId_array[index].whitelist;
+      whitelist.forEach((user) => {
+        const username = user.username;
+        const id = user._id;
+        addUserToWLTable(username, id, true);
+        const boxTocheck = document.querySelector(
+          `[data-id="${CSS.escape(id)}"]`,
+        );
+        if (boxTocheck) {
+          boxTocheck.checked = true;
+        }
+      });
+      if (boolWL) {
+        infWL.style.display = "block";
+        infWL.innerHTML = WLText;
+        whitelistEl.style.display = "grid";
+        infWL.style.display = "block";
+        infNoWL.style.display = "none";
+      } else {
+        infNoWL.style.display = "block";
+        infNoWL.innerHTML = noWLText;
+      }
     }
-  });
-  if (boolWL) {
-    infWL.style.display = "block";
-    infWL.innerHTML = WLText;
-    whitelistEl.style.display = "grid";
-    infWL.style.display = "block";
-    infNoWL.style.display = "none";
   } else {
-    infNoWL.style.display = "block";
-    infNoWL.innerHTML = noWLText;
+    console.log("Nouveau fichier, pas encore de whitelist");
   }
 }
 
@@ -432,7 +438,7 @@ function UserInterface() {
   }
   attributes = {
     attType: ["href"],
-    attValue: ["./admin-dashboard.html"],
+    attValue: ["./admin.html"],
   };
   if (role === "admin") {
     const li = common.createHtmlElement("li");
